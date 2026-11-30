@@ -35,7 +35,7 @@ export default function App() {
     let socket
     let retryTimeout
     const connectSocket = () => {
-      socket = new WebSocket(serverUrl.replace(/^http/, "ws"))
+      socket = new WebSocket(`${serverUrl.replace(/^http/, "ws")}/api/v1/ws`)
       socket.onopen = () => {
         socket.send(JSON.stringify({
           type: "authenticate",

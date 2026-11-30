@@ -4,11 +4,11 @@ export const scrollDown = () => {
     }, 100);
   }
 
-export const serverUrl = "http://localhost:3000"
+export const serverUrl = import.meta.env.DEV ? "http://localhost:3000" : window.location.origin
 
 export async function apiRequest(path, options = {}) {
     const token = localStorage.getItem("chatToken")
-    const response = await fetch(`${serverUrl}${path}`, {
+    const response = await fetch(`${serverUrl}/api/v1${path}`, {
         ...options,
         headers: {
             ...(options.body ? { "Content-Type": "application/json" } : {}),

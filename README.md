@@ -19,30 +19,30 @@ Al iniciar, el backend crea las tablas `users`, `chat_pools`, `pool_members` y `
 
 ## Iniciar
 
-En una terminal:
+Para producción, desde la raíz genera el frontend:
+
+```powershell
+npm run build
+```
+
+La build se guarda en `backend/dist` y el backend la sirve en la página raíz. Inicia el backend:
 
 ```powershell
 cd backend
-npm install
-npm run dev
+npm start
 ```
 
-En otra terminal, desde la raíz:
-
-```powershell
-npm install
-npm run dev
-```
+En desarrollo, inicia el backend con `npm run dev` dentro de `backend` y Vite con `npm run dev` desde la raíz.
 
 ## API
 
-- `POST /register` — `{ "name": "...", "password": "..." }`
-- `POST /login` — inicia sesión y devuelve el token Bearer
-- `GET /users` — lista usuarios sin exponer hashes
-- `POST /pool` — crea una sala para el usuario autenticado
-- `POST /connect` — `{ "id": "..." }`; une al usuario autenticado a la sala
-- `GET /messages?poolId=...` — últimos 100 mensajes de una sala a la que pertenece el usuario
-- `POST /postMessage` — `{ "msg": "...", "pool": "..." }`; guarda y distribuye el mensaje a miembros conectados
-- `GET /health` — comprobación de disponibilidad
+- `POST /api/v1/register` — `{ "name": "...", "password": "..." }`
+- `POST /api/v1/login` — inicia sesión y devuelve el token Bearer
+- `GET /api/v1/users` — lista usuarios sin exponer hashes
+- `POST /api/v1/pool` — crea una sala para el usuario autenticado
+- `POST /api/v1/connect` — `{ "id": "..." }`; une al usuario autenticado a la sala
+- `GET /api/v1/messages?poolId=...` — últimos 100 mensajes de una sala a la que pertenece el usuario
+- `POST /api/v1/postMessage` — `{ "msg": "...", "pool": "..." }`; guarda y distribuye el mensaje a miembros conectados
+- `GET /api/v1/health` — comprobación de disponibilidad
 
-Las rutas de sala requieren `Authorization: Bearer <token>`. El WebSocket usa la misma sesión: al abrir `ws://localhost:3000/`, el cliente envía `{"type":"authenticate","token":"..."}`. Los mensajes recibidos tienen tipo `message`.
+Las rutas de sala requieren `Authorization: Bearer <token>`. El WebSocket en `/api/v1/ws` usa la misma sesión; el cliente envía `{"type":"authenticate","token":"..."}`. Los mensajes recibidos tienen tipo `message`.

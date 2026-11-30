@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { createServer } from "node:http";
+import { fileURLToPath } from "node:url";
 import express from "express";
 import { WebSocketServer, WebSocket } from "ws";
 import database from "./database.js";
@@ -16,6 +17,7 @@ import createUsersRouter from "./routes/users.js";
 
 const app = express();
 const server = createServer(app);
+const buildDirectory = fileURLToPath(new URL("./dist", import.meta.url));
 const sockets = new WebSocketServer({ noServer: true, maxPayload: 64 * 1024 });
 const sessions = new Map();
 const userSockets = new Map();
@@ -47,19 +49,22 @@ app.use((request, response, next) => {
 });
 app.use(express.json({ limit: "32kb" }));
 
-app.use("/health", createHealthRouter());
-app.use("/register", createRegisterRouter({ database }));
-app.use("/login", createLoginRouter({ database, sessions }));
-app.use("/loggin", createLoginRouter({ database, sessions }));
-app.use("/users", createUsersRouter({ database }));
-app.use("/pool", createPoolRouter({ database, requireSession }));
-app.use("/connect", createConnectRouter({ database, requireSession }));
-app.use("/messages", createMessagesRouter({ database, requireSession }));
-app.use("/postMessage", createPostMessageRouter({
+app.use("/api/v1/health", createHealthRouter());
+app.use("/api/v1/register", createRegisterRouter({ database }));
+app.use("/api/v1/login", createLoginRouter({ database, sessions }));
+app.use("/api/v1/loggin", createLoginRouter({ database, sessions }));
+app.use("/api/v1/users", createUsersRouter({ database }));
+app.use("/api/v1/pool", createPoolRouter({ database, requireSession }));
+app.use("/api/v1/connect", createConnectRouter({ database, requireSession }));
+app.use("/api/v1/messages", createMessagesRouter({ database, requireSession }));
+app.use("/api/v1/postMessage", createPostMessageRouter({
     database,
     requireSession,
     sendToUser,
 }));
+app.use("/api/v1", (_request, response) => {
+    response.status(404).json({ success: false, error: "API route not found." });
+});
 
 app.use((error, _request, response, next) => {
     if (response.headersSent) {
@@ -70,6 +75,11 @@ app.use((error, _request, response, next) => {
         return response.status(409).json({ success: false, error: "That user name is already registered." });
     }
     return response.status(500).json({ success: false, error: "Internal server error." });
+});
+
+app.use(express.static(buildDirectory));
+app.get("/{*path}", (_request, response) => {
+    response.sendFile(fileURLToPath(new URL("./dist/index.html", import.meta.url)));
 });
 
 function sendToUser(userId, payload) {
@@ -86,7 +96,7 @@ function sendToUser(userId, payload) {
 }
 
 server.on("upgrade", (request, socket, head) => {
-    if (request.url !== "/") {
+    if (request.url !== "/api/v1/ws") {
         socket.destroy();
         return;
     }
