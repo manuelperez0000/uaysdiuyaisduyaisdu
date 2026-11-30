@@ -1,0 +1,49 @@
+body{
+  margin: 0;
+  box-sizing: border-box;
+  width: 100vw;
+  padding: 0px;
+  background-color:#0a0a0a;
+  color: rgb(0, 255, 0);
+  padding-bottom: 60px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 20px;
+}
+
+input{
+  background-color:  #000;
+  color: rgb(9, 190, 9);
+  border: none;
+  position: absolute;
+  width: calc(100% - 20px);
+  height: 50px;
+  padding: 0px 10px;
+  font-size: 20px;
+  bottom: 0px;
+  left: 0px;
+  border-radius: 0;
+}
+input::placeholder{
+  color: rgb(7, 197, 7);
+}
+input:focus{
+  outline: none;
+}
+
+.chat-message{
+  width: fit-content;
+  max-width: calc(100% - 50px);
+  margin: 0;
+  padding: 5px 10px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.chat-message--own{
+
+  color: #099c09;
+}
+
+.chat-message--other{
+  margin-left: 30px;
+}
