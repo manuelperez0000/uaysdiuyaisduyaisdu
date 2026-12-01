@@ -1,7 +1,10 @@
+* {
+  box-sizing: border-box;
+}
+
 body{
   margin: 0;
-  box-sizing: border-box;
-  width: 100vw;
+  width: 100%;
   padding: 0px;
   background-color:#0a0a0a;
   color: rgb(0, 255, 0);
@@ -11,11 +14,11 @@ body{
 }
 
 input{
-  background-color:  #000;
+  background-color:  #721c1c;
   color: rgb(9, 190, 9);
   border: none;
-  position: absolute;
-  width: calc(100% - 20px);
+  position: fixed;
+  width: 100%;
   height: 50px;
   padding: 0px 10px;
   font-size: 20px;
